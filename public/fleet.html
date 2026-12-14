@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автопарк и тарифы — Kuzovok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body data-page="fleet">
+  <header id="header" class="header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h1>Автопарк и тарифы</h1>
+        <p class="muted">Выберите тип кузова, чтобы отфильтровать список.</p>
+
+        <div id="filters" class="tabs"></div>
+
+        <label style="max-width:14rem;margin-bottom:var(--sp-m)">
+          Вес груза (кг) <input id="weight" type="number" min="1" inputmode="numeric">
+        </label>
+
+        <div id="fleet" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

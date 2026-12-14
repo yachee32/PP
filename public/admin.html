@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — Kuzovok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body data-page="admin">
+  <header id="header" class="header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h1>Админ-панель</h1>
+        <div id="msg" class="msg hidden"></div>
+
+        <div id="adminBox" class="hidden">
+          <div class="tabs">
+            <button type="button" data-tab="orders">Заявки</button>
+            <button type="button" data-tab="vehicles">Транспорт</button>
+            <button type="button" data-tab="tariffs">Тарифы</button>
+            <button type="button" data-tab="users">Пользователи</button>
+          </div>
+
+          <div data-panel="orders" class="hidden">
+            <div id="adm-orders" class="table-wrap"></div>
+          </div>
+          <div data-panel="vehicles" class="hidden">
+            <div id="adm-vehicles" class="table-wrap"></div>
+          </div>
+          <div data-panel="tariffs" class="hidden">
+            <div id="adm-tariffs" class="table-wrap"></div>
+          </div>
+          <div data-panel="users" class="hidden">
+            <div id="adm-users" class="table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

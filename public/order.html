@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка на перевозку — Kuzovok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body data-page="order">
+  <header id="header" class="header"></header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h1>Заявка на перевозку</h1>
+        <p class="muted">Оформить заявку можно без регистрации. Если вы вошли в кабинет, заявка появится в вашем списке.</p>
+
+        <div class="preset-bar" id="presets" style="margin-bottom:var(--sp-m)">
+          <button class="btn btn-sm" type="button" data-preset="0">Квартирный переезд</button>
+          <button class="btn btn-sm" type="button" data-preset="1">Стройматериалы</button>
+          <button class="btn btn-sm" type="button" data-preset="2">Межгород 150 км</button>
+        </div>
+
+        <div class="form-box">
+          <form id="orderForm">
+            <label>Тариф <select name="tariff_id" required></select></label>
+
+            <div class="row">
+              <label>Откуда <input name="city_from" maxlength="80" required></label>
+              <label>Куда <input name="city_to" maxlength="80" required></label>
+            </div>
+
+            <div class="row">
+              <label>Расстояние, км <input type="number" name="distance_km" min="1" max="10000" required></label>
+              <label>Вес груза, кг <input type="number" name="weight_kg" min="1" required></label>
+            </div>
+
+            <label>Описание груза <input name="cargo" maxlength="255" required></label>
+
+            <div class="row">
+              <label>Дата перевозки <input type="date" name="ship_date" required></label>
+              <label>Погрузка силами водителя <input type="checkbox" name="loading" value="1"></label>
+            </div>
+
+            <div class="row">
+              <label>Контактное лицо <input name="contact_name" maxlength="100" required></label>
+              <label>Телефон <input type="tel" name="contact_phone" maxlength="20" required></label>
+            </div>
+
+            <label>Комментарий <textarea name="comment" maxlength="255"></textarea></label>
+
+            <p>Ориентировочная стоимость: <span id="calc" class="price">—</span></p>
+            <div id="msg" class="msg hidden"></div>
+            <button class="btn" type="submit">Отправить заявку</button>
+          </form>
+        </div>
+
+        <div id="summary" class="summary-box hidden" style="margin-top:var(--sp-m)"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

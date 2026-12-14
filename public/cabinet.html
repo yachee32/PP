@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — Kuzovok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/main.css">
+</head>
+<body data-page="cabinet">
+<header id="header" class="header"></header>
+<main>
+  <section class="section"><div class="wrap">
+    <h1>Личный кабинет</h1>
+    <div id="cab">
+      <div class="tabs">
+        <button type="button" data-tab="login" data-guest>Вход</button>
+        <button type="button" data-tab="register" data-guest>Регистрация</button>
+        <button type="button" data-tab="orders" data-user class="hidden">Мои заявки</button>
+        <button type="button" data-tab="profile" data-user class="hidden">Профиль</button>
+      </div>
+      <div id="msg" class="msg hidden"></div>
+
+      <div data-panel="login" class="form-box">
+        <form id="loginForm">
+          <label>Email <input type="email" name="email" required></label>
+          <label>Пароль <input type="password" name="password" required></label>
+          <button class="btn" type="submit">Войти</button>
+        </form>
+      </div>
+
+      <div data-panel="register" class="form-box hidden">
+        <form id="regForm">
+          <label>Имя или организация <input name="full_name" maxlength="100" required></label>
+          <div class="row">
+            <label>Email <input type="email" name="email" required></label>
+            <label>Телефон <input type="tel" name="phone" maxlength="20" required></label>
+          </div>
+          <label>Пароль (от 6 символов) <input type="password" name="password" minlength="6" required></label>
+          <button class="btn" type="submit">Зарегистрироваться</button>
+        </form>
+      </div>
+
+      <div data-panel="orders" class="hidden">
+        <div class="table-wrap"><table>
+          <thead><tr><th>№</th><th>Дата</th><th>Маршрут</th><th>Транспорт</th><th>Груз</th><th>Цена</th><th>Статус</th></tr></thead>
+          <tbody id="myOrders"></tbody>
+        </table></div>
+      </div>
+
+      <div data-panel="profile" class="form-box hidden">
+        <ul id="profile" class="specs"></ul>
+        <button id="logout" type="button" class="btn btn-dark">Выйти</button>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer id="footer" class="footer"></footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
