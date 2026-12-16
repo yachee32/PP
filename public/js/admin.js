@@ -15,14 +15,8 @@
   };
 
   const call = async (url, method = 'GET', body) => {
-    const r = await fetch(url, {
-      method,
-      headers: body ? { 'Content-Type': 'application/json' } : {},
-      body: body ? JSON.stringify(body) : undefined
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || errMap[r.status] || 'Ошибка запроса');
-    return d;
+    // Клиентская версия (без сервера): используем localStorage-API из app.js
+    return K.api(url, method, body);
   };
 
   const run = async (fn, okText) => {
