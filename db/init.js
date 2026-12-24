@@ -12,6 +12,7 @@ const options = {
   user: env('DB_USER', 'MYSQLUSER') || 'root',
   password: env('DB_PASSWORD', 'MYSQLPASSWORD') || '',
   charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true,
   multipleStatements: true
 };
 

@@ -15,7 +15,8 @@ const db = mysql.createPool({
   database: env('DB_NAME', 'MYSQLDATABASE') || 'kuzovok',
   waitForConnections: true,
   connectionLimit: 10,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true
 });
 app.locals.db = db;
 
