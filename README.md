@@ -1,31 +1,41 @@
-﻿# Kuzovok
+# Kuzovok
 
-Kuzovok - Веб-приложения для грузоперевозок.
+Kuzovok — веб-приложение для грузоперевозок.
 
 ## Состав
 
-- public/index.html — главная страница
-- public/fleet.html — автопарк и тарифы
-- public/order.html — заявка на перевозку
-- public/cabinet.html — личный кабинет
-- public/admin.html — админ-панель
-- public/styles/main.css — общие стили
-- public/js/app.js, public/js/admin.js — клиентские скрипты
-- public/images/ — изображения
+- `server.js` — точка входа сервера
+- `routes/auth.js`, `routes/public.js`, `routes/admin.js` — API-маршруты
+- `db/schema.sql`, `db/init.js` — схема и инициализация базы данных
+- `public/` — клиентские страницы, скрипты, стили и изображения
 
 ## Запуск
 
-Откройте public/index.html в браузере.
+1. Создайте файл `.env` с переменными `PORT`, `SESSION_SECRET`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`.
+2. Установите зависимости: `npm install`.
+3. Создайте базу данных и заполните её: `npm run db:init`.
+4. Запустите сервер: `npm start` и откройте http://localhost:3000.
 
-Для корректной загрузки ресурсов/скриптов удобнее запускать локальный статический сервер из папки проекта, например:
+Учётные записи: `admin@kuzovok.ru` / `admin123`, `ivan@mail.ru` / `user123`.
 
-```bash
-npx serve public
-```
+## Деплой на Railway
 
-После этого откройте http://localhost:8000 (или адрес, который покажет команда).
+1. Зайдите на https://railway.com через GitHub и нажмите **New Project → Deploy from GitHub repo**, выберите репозиторий с проектом.
+2. В проекте нажмите **New → Database → Add MySQL**.
+3. В сервисе приложения откройте вкладку **Variables** и добавьте переменные (значения через ссылку на сервис MySQL, например `${{MySQL.MYSQLHOST}}`):
+   - `DB_HOST` = `${{MySQL.MYSQLHOST}}`
+   - `DB_PORT` = `${{MySQL.MYSQLPORT}}`
+   - `DB_USER` = `${{MySQL.MYSQLUSER}}`
+   - `DB_PASSWORD` = `${{MySQL.MYSQLPASSWORD}}`
+   - `DB_NAME` = `${{MySQL.MYSQLDATABASE}}`
+   - `SESSION_SECRET` = любая длинная строка
 
-## Примечание
+   Переменную `PORT` задавать не нужно, Railway задаёт её сам.
+4. Заполните базу: в сервисе MySQL откройте **Settings → Networking → Public Networking** (TCP Proxy) и скопируйте адрес и порт. Затем выполните на своём компьютере из папки проекта (подставьте свои значения):
 
-В проекте только верстка (frontend). Серверная часть и база данных отсутствуют, поэтому функции, зависящие от API, могут не работать.
-Я пока просто показал как будет работать сайт без сервера, с сохранением данных в LocalStorage
+   ```bash
+   DB_HOST=<хост> DB_PORT=<порт> DB_USER=root DB_PASSWORD=<пароль> DB_NAME=railway npm run db:init
+   ```
+
+   Хост, порт, пользователя и пароль также можно посмотреть в переменных сервиса MySQL.
+5. В сервисе приложения откройте **Settings → Networking → Generate Domain** и откройте полученный адрес.

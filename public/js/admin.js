@@ -7,18 +7,6 @@
     box.classList.remove('hidden');
   };
 
-  const errMap = {
-    401: 'Требуется вход',
-    403: 'Доступ запрещён',
-    404: 'Не найдено',
-    409: 'Конфликт: запись используется'
-  };
-
-  const call = async (url, method = 'GET', body) => {
-    // Клиентская версия (без сервера): используем localStorage-API из app.js
-    return K.api(url, method, body);
-  };
-
   const run = async (fn, okText) => {
     try {
       await fn();
@@ -52,7 +40,7 @@
 
   const orders = async () => {
     const el = $('#adm-orders');
-    const [o, st] = await Promise.all([call('/api/admin/orders'), call('/api/statuses')]);
+    const [o, st] = await Promise.all([K.api('/api/admin/orders'), K.api('/api/statuses')]);
 
     const rows = o.map(x => `
       <tr data-id="${x.id}">
@@ -75,12 +63,12 @@
 
     on(el, (a, id, tr) => run(async () => {
       if (a === 'save') {
-        await call(`/api/admin/orders/${id}/status`, 'PATCH', { status_id: tr.querySelector('select').value });
+        await K.api(`/api/admin/orders/${id}/status`, 'PATCH', { status_id: tr.querySelector('select').value });
         say('Статус сохранён', true);
         return;
       }
       if (!confirm(`Удалить заявку №${id}?`)) return;
-      await call(`/api/admin/orders/${id}`, 'DELETE');
+      await K.api(`/api/admin/orders/${id}`, 'DELETE');
       await orders();
       say('Заявка удалена', true);
     }));
@@ -104,7 +92,7 @@
 
   const vehicles = async () => {
     const el = $('#adm-vehicles');
-    const v = await call('/api/admin/vehicles');
+    const v = await K.api('/api/admin/vehicles');
 
     const rows = v.map(x => `
       <tr data-id="${x.id}">
@@ -138,7 +126,7 @@
 
   const tariffs = async () => {
     const el = $('#adm-tariffs');
-    const [t, v] = await Promise.all([call('/api/admin/tariffs'), call('/api/admin/vehicles')]);
+    const [t, v] = await Promise.all([K.api('/api/admin/tariffs'), K.api('/api/admin/vehicles')]);
 
     const rows = t.map(x => `
       <tr data-id="${x.id}">
@@ -162,7 +150,7 @@
       const d = K.form(e.target);
       if (e.target.is_active) d.is_active = e.target.is_active.checked;
       run(async () => {
-        await call(path, 'POST', d);
+        await K.api(path, 'POST', d);
         await load();
         say(`${label} добавлен(а)`, true);
       });
@@ -170,12 +158,12 @@
 
     on(el, (a, id, tr) => run(async () => {
       if (a === 'save') {
-        await call(`${path}/${id}`, 'PATCH', rowData(tr));
+        await K.api(`${path}/${id}`, 'PATCH', rowData(tr));
         say('Сохранено', true);
         return;
       }
       if (!confirm(`Удалить запись №${id}?`)) return;
-      await call(`${path}/${id}`, 'DELETE');
+      await K.api(`${path}/${id}`, 'DELETE');
       await load();
       say('Удалено', true);
     }));
@@ -183,7 +171,7 @@
 
   const users = async () => {
     const el = $('#adm-users');
-    const u = await call('/api/admin/users');
+    const u = await K.api('/api/admin/users');
 
     const rows = u.map(x => `
       <tr data-id="${x.id}">
@@ -203,7 +191,7 @@
 
     on(el, (a, id, tr) => run(async () => {
       try {
-        await call(`/api/admin/users/${id}/role`, 'PATCH', { role: tr.querySelector('select').value });
+        await K.api(`/api/admin/users/${id}/role`, 'PATCH', { role: tr.querySelector('select').value });
         say('Роль изменена', true);
       } finally {
         await users();

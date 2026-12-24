@@ -4,12 +4,15 @@ const express = require('express');
 const session = require('express-session');
 const mysql = require('mysql2/promise');
 
+const env = (name, ...alts) => process.env[name] || alts.map(k => process.env[k]).find(Boolean);
+
 const app = express();
 const db = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  host: env('DB_HOST', 'MYSQLHOST') || 'localhost',
+  port: Number(env('DB_PORT', 'MYSQLPORT')) || 3306,
+  user: env('DB_USER', 'MYSQLUSER') || 'root',
+  password: env('DB_PASSWORD', 'MYSQLPASSWORD') || '',
+  database: env('DB_NAME', 'MYSQLDATABASE') || 'kuzovok',
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4'

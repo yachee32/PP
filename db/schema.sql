@@ -1,6 +1,4 @@
-DROP DATABASE IF EXISTS kuzovok;
-CREATE DATABASE kuzovok CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE kuzovok;
+DROP TABLE IF EXISTS orders, tariffs, vehicles, order_statuses, users, roles;
 
 CREATE TABLE roles (
   id TINYINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -68,7 +66,6 @@ CREATE TABLE orders (
 
 INSERT INTO roles (name) VALUES ('user'), ('admin');
 
--- Хэши паролей проставляет db/init.js (admin: admin123, клиенты: user123)
 INSERT INTO users (role_id, full_name, email, phone, password_hash) VALUES
 (2, 'Администратор', 'admin@kuzovok.ru', '+7 900 000-00-01', 'x'),
 (1, 'Иван Петров', 'ivan@mail.ru', '+7 900 111-22-33', 'x'),
